@@ -112,10 +112,15 @@ dialog::backdrop{background:rgba(26,23,20,.6)}
 #up{position:fixed;right:14px;bottom:16px;z-index:15;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:var(--jade);color:#E8D48A;font-size:20px;box-shadow:0 4px 14px rgba(26,23,20,.3)}
 #up[hidden]{display:none}
 #x{position:absolute;right:12px;top:12px;z-index:3;width:36px;height:36px;border-radius:50%;padding:0;border:0;background:var(--ink);color:#fff;font-size:15px}
-@media(max-width:860px){.strip .wrap{grid-template-columns:1fr}.arch-wrap{display:none}}
+@media(max-width:860px){.strip .wrap{grid-template-columns:1fr}.arch-wrap{max-width:170px;margin:0 auto;order:-1}}
 @media(max-width:700px){.stick{position:static}.search{width:100%;margin-left:0}#box{grid-template-columns:1fr}.lc{position:static;padding:0}.lc img{border-radius:0;aspect-ratio:1}.tgbox{display:none}.tgmini{display:block}.info{padding:16px}.info h2{font-size:27px}}
 @media(max-width:600px){.brand b{font-size:27px}.seal{width:44px;height:44px;font-size:26px}.join{padding:8px 12px;font-size:13px}#grid{grid-template-columns:1fr 1fr;gap:10px}.b{padding:10px}h2{font-size:18px}.d{font-size:12.5px}.more{font-size:12.5px}article .btn{font-size:15px;padding:9px 4px}.chip{left:6px;bottom:6px;font-size:11px;padding:4px 9px}#modes{width:100%}#modes button{flex:1}#chips{max-width:100%}.btns{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.arch{border:0!important;padding:0!important;background:none!important;border-radius:0!important}
+.arch img{border-radius:0!important;object-position:50% 15%;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.arch-wrap{max-width:240px}
+@media(max-width:860px){.strip .wrap{gap:14px}.arch-wrap{max-width:160px;margin:0 auto;order:-1}}
+@media(max-width:760px){.brand b{font-size:21px;white-space:nowrap}.brand{gap:8px;min-width:0}.seal{width:36px!important;height:36px!important;font-size:22px!important}.top{gap:8px;padding-left:16px;padding-right:16px}.join{white-space:nowrap;padding:6px 9px;font-size:12px}}
 </style></head><body>
 <header class="wrap top">
   <a class="brand" href="./" aria-label="Наследие Китая, каталог"><span class="seal" aria-hidden="true">莲</span><b>Наследие Китая</b></a>
@@ -129,7 +134,7 @@ dialog::backdrop{background:rgba(26,23,20,.6)}
   </div>
   <div class="arch-wrap">
     <div class="arch"><img src="img/mei.jpg" alt="Улыбающаяся девушка в кремовом ханьфу с золотой шпилькой" width="720" height="960"></div>
-    <span class="vert" aria-hidden="true">传承</span>
+    
   </div>
 </div></section>
 <div class="rule" aria-hidden="true"><i></i></div>
