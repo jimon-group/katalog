@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Наследие Китая — каталог JIMON GROUP</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Наследие Китая"><meta property="og:title" content="Наследие Китая — каталог JIMON GROUP"><meta property="og:description" content="Продукты по назначению и по линейкам. Сайт независимого партнёра JIMON GROUP."><meta property="og:url" content="https://nasledie-kitaya.ru/"><meta property="og:image" content="https://nasledie-kitaya.ru/img/og_k.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>Наследие Китая — каталог JIMON GROUP</title>
 <meta name="description" content="Каталог продуктов JIMON GROUP: выбор по назначению и по линейкам. Сайт независимого партнёра.">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format('woff2');unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
@@ -221,8 +221,6 @@ section.may{align-items:end}.end-in .may-f{width:230px;margin-bottom:4px}.help .
 .strip .arch-wrap{max-width:320px!important;width:100%;justify-self:end}
 .strip .arch{max-width:none!important;width:100%!important;height:auto!important;aspect-ratio:3/4}
 .strip .arch img{width:100%!important;height:100%!important;object-fit:cover}}
-.stick.open{position:static}#panel{max-height:none}#modes small{opacity:.7;font-size:12px;margin-left:4px}
-@media(max-width:700px){#modes button{padding:0 8px;white-space:nowrap}#modes button:first-child{flex:0 0 auto;padding:0 12px}}
 </style></head><body>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -256,7 +254,7 @@ if(g)ym(115334123,'reachGoal','katalog_'+g);},true);
 <div class="rule" aria-hidden="true"><i></i></div>
 <section class="wrap start" aria-label="С чего начать"><h2>С чего начать?</h2><div id="start"><button type="button" data-c="Напитки и чай"><img src="img/p16.jpg" alt="" loading="lazy"><span>Напитки и чай</span></button><button type="button" data-c="Лицо и кожа"><img src="img/p22.jpg" alt="" loading="lazy"><span>Уход за лицом</span></button><button type="button" data-c="Вес и пищеварение"><img src="img/p04.jpg" alt="" loading="lazy"><span>Вес и пищеварение</span></button><button type="button" data-c="Суставы и кости"><img src="img/p09.jpg" alt="" loading="lazy"><span>Суставы и кости</span></button><button type="button" data-c="Тонус и самочувствие"><img src="img/p19.jpg" alt="" loading="lazy"><span>Тонус на каждый день</span></button><button type="button" data-c="Глаза и стопы"><img src="img/p37.jpg" alt="" loading="lazy"><span>Глаза и стопы</span></button></div></section>
 <div class="stick"><div class="wrap">
-  <div class="bar"><div class="row" id="modes"><button data-m="" aria-pressed="true">Все</button><button data-m="c" aria-pressed="false">По назначению</button><button data-m="l" aria-pressed="false">По линейкам</button></div><div class="search"><input id="q" type="search" placeholder="Поиск: коллаген, чай, женьшень…" aria-label="Поиск"></div></div>
+  <div class="bar"><div class="row" id="modes"><button data-m="c" aria-pressed="true">По назначению</button><button data-m="l" aria-pressed="false">По линейкам</button></div><div class="row" id="chips"></div><div class="search"><input id="q" type="search" placeholder="Поиск: коллаген, чай, женьшень…" aria-label="Поиск"></div></div>
   <div id="panel" hidden></div>
 </div></div>
 <main class="wrap"><div id="count"></div><div id="grid"></div>
@@ -299,19 +297,19 @@ let open=false;
 const ORDER=["Aura Curu","Тяньранцуй","Lisiyan","Снежная орхидея","Тунъюань","Шаньлинэн","Zero Feel","Другие"];
 function btn(v,label){const n=v?V.filter(p=>p[m]===v).length:V.length;return `<button data-v="${v}" aria-pressed="${v===f}">${label}<span>${n}</span></button>`}
 function chips(){const k=[...new Set(V.map(p=>p[m]))];if(m==='l')k.sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
-$('panel').innerHTML=k.map(v=>btn(v,v)).join('');$('panel').hidden=!open;document.querySelector('.stick').classList.toggle('open',open);
-[...$('modes').children].forEach(x=>{x.setAttribute('aria-pressed',x.dataset.m?(open&&x.dataset.m===m):(!open&&!f));if(!x.dataset.m)x.innerHTML='Все <small>'+V.length+'</small>'})}
-function toFilters(){document.querySelector('.stick').scrollIntoView({behavior:'smooth',block:'start'})}
+$('chips').innerHTML=btn('','Все')+(f?btn(f,f):'');
+$('panel').innerHTML=k.map(v=>btn(v,v)).join('');$('panel').hidden=!open}
 function draw(){const q=$('q').value.trim().toLowerCase().replace(/ё/g,'е');
-const r=V.filter(p=>(!f||p[m]===f)&&(!q||(p.n+' '+p.f+' '+p.o+' '+p.s+' '+p.d+' '+p.l+' '+p.c).toLowerCase().replace(/ё/g,'е').includes(q)));
+const r=V.filter(p=>(!f||p[m]===f)&&(!q||(h=>q.split(/\s+/).every(w=>h.includes(w.length<5?w:w.replace(/[аеиоуыьюяй]+$/,''))))((p.n+' '+p.f+' '+p.o+' '+p.s+' '+p.d+' '+p.l+' '+p.c).toLowerCase().replace(/ё/g,'е'))));
 $('count').textContent=(f||(q?'Найдено':'Все товары'))+' · '+r.length+' '+word(r.length);
 grid.innerHTML=r.map(p=>{const i=P.indexOf(p),id=pid(i),br=BR.includes(id);
 return `<article data-i="${i}" tabindex="0"><div class="ph"><img src="${p.i}" alt="${p.n}" loading="lazy">${br?`<a class="chip" target="_blank" rel="noopener" href="${botUrl(id)}">Брошюра в боте</a>`:''}</div><div class="b"><div class="l">${p.l==='Другие'?p.c:p.l}</div><h2>${p.n}</h2><p class="d"><b>Для чего</b>${p.f}</p><span class="more">Подробнее →</span><a class="btn main" target="_blank" rel="noopener" href="${orderHref(p)}" aria-label="${p.pr?'Заказать за '+rub(p.pr):'Узнать цену'}">${p.pr?'Заказать <span class="pb">'+rub(p.pr)+'</span>':'Узнать цену'}</a></div></article>`}).join('')||'<div class="empty">Ничего не нашли. Попробуйте другое слово.<br><button type="button" id="reset">Показать все товары</button></div>'}
-$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.m;f='';if(n){open=!(open&&m===n);m=n}else open=false;chips();draw();if(open)toFilters()};
-$('start').onclick=e=>{const b=e.target.closest('button');if(!b)return;m='c';f=b.dataset.c;open=true;$('q').value='';chips();draw();toFilters()};
-$('panel').onclick=e=>{const x=e.target.closest('button');if(!x)return;f=f===x.dataset.v?'':x.dataset.v;chips();draw();toFilters()};
-$('q').oninput=draw;
-grid.addEventListener('click',e=>{if(e.target.id==='reset'){$('q').value='';f='';open=false;chips();draw()}});
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;open=!(open&&m===b.dataset.m);m=b.dataset.m;f='';[...$('modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));chips();draw();if(open)$('panel').scrollIntoView({behavior:'smooth',block:'nearest'})};
+function pick(e){const x=e.target.closest('button');if(!x)return;f=x.dataset.v;open=false;chips();draw();$('count').scrollIntoView({behavior:'smooth',block:'start'})}
+$('start').onclick=e=>{const b=e.target.closest('button');if(!b)return;m='c';f=b.dataset.c;open=false;[...$('modes').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='c'));$('q').value='';chips();draw();$('count').scrollIntoView({behavior:'smooth',block:'start'})};
+$('chips').onclick=pick;$('panel').onclick=pick;
+$('q').oninput=()=>{if($('q').value.trim()&&(f||open)){f='';open=false;chips()}draw()};
+grid.addEventListener('click',e=>{if(e.target.id==='reset'){$('q').value='';f='';chips();draw()}});
 const dlg=$('dlg');
 function sec(t,v){return v?`<h3>${t}</h3><p>${v}</p>`:''}
 function openCard(p){const i=P.indexOf(p),id=pid(i),br=BR.includes(id),tg=botUrl(id);
