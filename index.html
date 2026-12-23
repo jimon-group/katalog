@@ -318,7 +318,14 @@ main section.help h2,main section.help>p,main section.help>div,main section.help
 
 main section.help{border-top:0!important}
 @media(min-width:861px){main section.help .bouquet{grid-column:1;grid-row:1/6;align-self:center;width:400px}}
-</style></head><body>
+
+@media(min-width:861px){
+ main section.help{grid-template-columns:minmax(0,1fr) 400px!important}
+ main section.help .bouquet{grid-column:2!important}
+ main section.help h2,main section.help>p,main section.help>div{grid-column:1!important}
+}
+.bouquet>img{-webkit-mask-image:linear-gradient(#000 82%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(#000 82%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)!important;mask-composite:intersect!important}
+</style></head><body><script>document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var n=+(i.dataset.try||0),s=i.getAttribute('src');if(!s||n>1||s.indexOf('img/')!==0)return;i.dataset.try=n+1;var j=s.split('?')[0].replace('.webp','.jpg');setTimeout(function(){i.src=j+'?r='+(n+1)},n*1500)},true);</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
